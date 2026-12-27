@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#111014">
-<title>Golfight</title>
+<meta name="theme-color" content="#10110f">
+<title>Golf Fight</title>
 <style>
   :root{
     --felt-1:#000000;
@@ -373,6 +373,71 @@
 </style>
 <link rel="stylesheet" href="assets/visual-pilot.css">
 <link rel="stylesheet" href="assets/lot1.css">
+<style>
+:root {
+ --gfl-ink:#fff8ed; --gfl-muted:#c6beb3; --gfl-shell:#151614;
+ --gfl-panel:#20221e; --gfl-line:#41433b; --gfl-green:#bce6a7;
+ --gfl-pink:#ff519e; --gfl-gold:#f1ca82; --ground:#10110f;
+ --cream:var(--gfl-ink); --gold:var(--gfl-gold); --felt-1:var(--ground);
+ --crest:url("assets/golfight-ecusson-original.jpg");
+}
+body:has(#app .screen.active){background:var(--ground)}
+#app{max-width:480px;margin:auto;background:var(--gfl-shell)}
+#app .screen{
+ --visual-text:var(--cream);--visual-bg:var(--gfl-shell);--visual-accent:var(--gfl-pink);
+ --visual-attack:var(--gfl-pink);--visual-chaos:var(--gold);--visual-bonus:var(--gfl-green);
+ --lot-text:var(--cream);--lot-muted:var(--gfl-muted);--lot-border:var(--gfl-line);
+ --lot-pink:var(--gfl-pink);--lot-bg:var(--gfl-shell)
+}
+#app :is(.home-masthead,.lot-header,.attack-masthead){
+ background:linear-gradient(110deg,#261f17,transparent);
+ border-bottom:1px solid #665337;padding:6px 6px 10px;display:flex;align-items:center;gap:10px
+}
+#app :is(.home-masthead,.lot-header,.attack-masthead)::before{
+ content:"";background:#000 var(--crest) center/contain no-repeat;width:42px;height:42px;flex:none;border-radius:10px
+}
+#app :is(.home-masthead,.lot-header,.attack-masthead) span:first-child{margin-right:auto;font:italic 800 20px/1 'Barlow Condensed',sans-serif;color:var(--cream);letter-spacing:0}
+#app :is(.home-masthead,.lot-header,.attack-masthead) span:last-child{color:var(--gold);font-size:11px}
+#app :is(h2,.wordmark,.hook,.trap-card,.n,#hole-badge-hub){font-style:italic}
+#app #screen-home .wordmark{transform:none;font-size:min(21cqw,86px);letter-spacing:-.03em}
+#app .wordmark span{color:var(--gold)}
+#app .home-edition,#app .deck-note,#app .hand-hint,.attack-actions p{color:var(--gfl-muted)}
+#app #screen-home .card-fan{margin-top:12px}
+#app #screen-home .fan-card.c2,#app #screen-played .CHA,#app #screen-hand .CHA{background:var(--gold);color:var(--ground)}
+#app #screen-hand .ATT,#app #screen-trap .ATT{background:var(--gfl-pink);color:var(--ground)}
+#app #screen-played .BONUS,#app #screen-hand .bonus-tile.available{background:var(--gfl-green);color:var(--ground)}
+#app #screen-home .fc-name{font-size:22px}
+#app .fan-card .fc-bottom{font-size:7px}
+#app .screen :is(.btn,.pill,.roster-row,.player-tile,.victim-btn,input,.hand-nav,.bonus-tile,.reveal-face,.hand-big-card){border-radius:12px;box-shadow:none}
+#app .screen :is(.roster-row,.player-tile,.victim-btn,input,.hand-nav,.pill){background:var(--gfl-panel);color:var(--cream)}
+#app .screen .roster-row.checked{background:#332129;border-color:var(--gfl-pink)}
+#app .screen :is(.pill.on,.add-nick-btn,.tile-avatar){background:var(--gold)!important;color:var(--ground);border-color:var(--gold)}
+#app .screen .player-tile:nth-child(even) .tile-avatar{background:var(--gfl-green)!important}
+#app .screen .btn{width:100%;font-weight:800}
+#app .screen .btn:active{transform:scale(.98)}
+#app .screen .hole-actions{background:var(--gfl-shell)}
+#app .screen :is(.t,.trap-card-cat,.bonus-effect){opacity:1}
+#app .screen input::placeholder{color:var(--gfl-muted)}
+@media(max-width:350px),(max-height:700px){
+ #app #screen-home .fc-name{font-size:17px}
+ #app .home-masthead::before{width:32px;height:32px}
+}
+#app #screen-home .c3 .fc-cat{flex-direction:row-reverse}
+#app #screen-home .c3 .fc-name{text-align:right;font-size:17px}
+#app #screen-home .c1 .fc-name{font-size:18px}
+#app #screen-hand .bonus-tile.available{padding:12px}
+#app #screen-hand .section-label{margin:12px 0 8px}
+#app #screen-hand .bonus-btn{min-height:48px;padding:12px}
+#app #screen-hand .hand-big-card{min-height:202px}
+#app #screen-players .holes-row{margin-bottom:28px}
+#app #screen-hub .player-tile:nth-child(4n+3) .tile-avatar{background:var(--gfl-pink)!important}
+#app #screen-hub .player-tile:nth-child(4n) .tile-avatar{background:var(--cream)!important}
+@media(max-height:600px){
+ #app .home-masthead{padding:0 0 4px}
+ #app .home-masthead::before{width:26px;height:26px}
+ #app #screen-home .card-fan{margin-top:0}
+}
+</style>
 </head>
 <body>
 <div id="app">
@@ -380,10 +445,10 @@
 
   <!-- ACCUEIL -->
   <div class="screen active" id="screen-home">
-    <div class="home-masthead"><span>CLUBHOUSE UNDERGROUND</span><span class="club-mark" aria-hidden="true">GF / 01</span></div>
+    <div class="home-masthead"><span>CLUBHOUSE</span><span class="club-mark" aria-hidden="true">JEU DE CARTES</span></div>
     <header class="home-header">
       <p class="home-edition">GOLF ENTRE POTES · COUPS BAS DEPUIS TOUJOURS</p>
-      <h1 class="wordmark">GOLF<span>IGHT</span></h1>
+      <h1 class="wordmark">GOLF <span>FIGHT</span></h1>
       <p class="home-slogan">Le golf entre potes.<br><span>Avec des coups bas.</span></p>
     </header>
 
@@ -399,12 +464,12 @@
       <button class="btn-link hidden" onclick="resumeGame()" id="resume-btn">Reprendre la partie</button>
       <p class="deck-note"><b>32</b> cartes pour chambrer. Zéro score à gérer.</p>
     </div>
-    <footer class="home-footer"><span>GOLFIGHT — LE CLUB</span><span aria-hidden="true">✦</span><span>FAIR-PLAY, OU PRESQUE.</span></footer>
+    <footer class="home-footer"><span>GOLF FIGHT — LE CLUB</span><span aria-hidden="true">✦</span><span>FAIR-PLAY, OU PRESQUE.</span></footer>
   </div>
 
   <!-- JOUEURS -->
   <div class="screen" id="screen-players">
-    <div class="lot-header"><span>GOLFIGHT</span><span>LA TEAM</span></div>
+    <div class="lot-header"><span>GOLF FIGHT</span><span>LA TEAM</span></div>
     <h2>Qui joue aujourd'hui ?</h2>
     <div id="roster-list"></div>
     <div class="add-nick-row">
@@ -421,7 +486,7 @@
 
   <!-- ÉCRAN CENTRAL — TROU X / 9 -->
   <div class="screen" id="screen-hub">
-    <div class="lot-header"><span>GOLFIGHT</span><span>SUR LE PARCOURS</span></div>
+    <div class="lot-header"><span>GOLF FIGHT</span><span>SUR LE PARCOURS</span></div>
     <div id="hole-badge-hub">Trou 1 / 9</div>
     <div id="players-list"></div>
     <div class="hole-actions">
@@ -432,7 +497,7 @@
 
   <!-- PASS -->
   <div class="screen" id="screen-pass">
-    <div class="lot-header"><span>GOLFIGHT</span><span>MAIN PRIVÉE</span></div>
+    <div class="lot-header"><span>GOLF FIGHT</span><span>MAIN PRIVÉE</span></div>
     <div class="spacer"></div>
     <p style="text-align:center;font-size:14px;opacity:0.7;letter-spacing:1px;">PASSE LE TÉLÉPHONE À</p>
     <p class="pass-name" id="pass-name">—</p>
@@ -444,7 +509,7 @@
 
   <!-- MAIN PRIVÉE -->
   <div class="screen" id="screen-hand">
-    <div class="lot-header"><span>GOLFIGHT</span><span>MAIN PRIVÉE</span></div>
+    <div class="lot-header"><span>GOLF FIGHT</span><span>MAIN PRIVÉE</span></div>
     <div class="hole-badge" id="hole-badge-hand">Trou 1 / 9</div>
     <h2 id="hand-title">Ta main</h2>
     <div id="hand-area"></div>
@@ -455,7 +520,7 @@
 
   <!-- VICTIME -->
   <div class="screen" id="screen-victim">
-    <div class="lot-header"><span>GOLFIGHT</span><span>CHOISIR LA CIBLE</span></div>
+    <div class="lot-header"><span>GOLF FIGHT</span><span>CHOISIR LA CIBLE</span></div>
     <div class="hole-badge" id="hole-badge-victim">Trou 1 / 9</div>
     <p class="target-context" id="victim-attacker"></p>
     <h2>Qui va trinquer ?</h2>
@@ -466,7 +531,7 @@
 
   <!-- PIÈGE : pilote visuel, résolution inchangée -->
   <div class="screen" id="screen-trap">
-    <div class="attack-masthead"><span>GOLFIGHT</span><span>LES COUPS BAS</span></div>
+    <div class="attack-masthead"><span>GOLF FIGHT</span><span>LES COUPS BAS</span></div>
     <div class="trap-announce" id="trap-announce"></div>
     <div class="trap-card-wrap">
       <div class="reveal-face" id="trap-card-face">
@@ -474,7 +539,7 @@
         <div class="attack-emblem" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true" focusable="false"><path d="M25 20 76 79M75 20 24 79" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><path d="m21 16-9 9 9 13 12-8M79 16l9 9-9 13-12-8" fill="currentColor"/><circle cx="50" cy="80" r="5" fill="currentColor"/></svg></div>
         <p class="trap-card" id="trap-card-name"></p>
         <div class="attack-rule"><span class="effect-label">LE COUP BAS</span><p class="trap-effect" id="trap-card-effect"></p></div>
-        <div class="attack-card-footer" aria-hidden="true"><span>GOLFIGHT / ATTAQUE</span><span>♠</span></div>
+        <div class="attack-card-footer" aria-hidden="true"><span>GOLF FIGHT / ATTAQUE</span><span>♠</span></div>
       </div>
     </div>
     <div class="attack-actions"><button class="btn" onclick="confirmPlay()">OK<span aria-hidden="true"><svg class="pilot-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span></button><p>C’est dit. À vous de jouer.</p></div>
@@ -482,7 +547,7 @@
 
   <!-- Annonce partagée : chaos ou bonus, même reprise et confirmation. -->
   <div class="screen" id="screen-played">
-    <div class="attack-masthead"><span>GOLFIGHT</span><span>À VOUS DE JOUER</span></div>
+    <div class="attack-masthead"><span>GOLF FIGHT</span><span>À VOUS DE JOUER</span></div>
     <div class="trap-announce" id="played-announce"></div>
     <div class="trap-card-wrap">
       <div class="reveal-face" id="played-card-face">
@@ -490,14 +555,14 @@
         <div class="attack-emblem" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor" focusable="false"><path d="M57 8 18 57h28l-5 35 41-54H54z"/></svg></div>
         <p class="trap-card" id="played-card-name"></p>
         <div class="attack-rule"><span class="effect-label">L’EFFET</span><p class="trap-effect" id="played-card-effect"></p></div>
-        <div class="attack-card-footer" aria-hidden="true"><span>GOLFIGHT</span><span>✦</span></div>
+        <div class="attack-card-footer" aria-hidden="true"><span>GOLF FIGHT</span><span>✦</span></div>
       </div>
     </div>
     <div class="attack-actions"><button class="btn" onclick="confirmPlay()">OK</button><p>C’est dit. À vous de jouer.</p></div>
   </div>
 
   <div class="screen" id="screen-end">
-    <div class="lot-header"><span>GOLFIGHT</span><span>ON REMET ÇA ?</span></div>
+    <div class="lot-header"><span>GOLF FIGHT</span><span>ON REMET ÇA ?</span></div>
     <div class="spacer"></div>
     <h2 class="end-title">PARTIE<br>TERMINÉE.</h2>
     <p class="end-slogan">Les cartes sont rangées.<br>Pas les dossiers.</p>

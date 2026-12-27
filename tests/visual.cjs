@@ -6,7 +6,7 @@ const path=require('node:path');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
 const base=process.env.GOLFIGHT_URL||'http://localhost:8765';
 const results=[];
-const colors=[['Texte / fond','#F5F2E4','#111014',4.5],['Bouton rose / texte sombre','#FF2994','#111014',4.5],['Attaque corail / texte sombre','#E82C64','#08070A',4.5],['Chaos violet / texte clair','#722FE3','#F5F2E4',4.5],['Bonus citron / texte sombre','#D6F46A','#111014',4.5],['Texte secondaire / fond','#c4bec6','#111014',4.5]];
+const colors=[['Texte / fond','#fff8ed','#151614',4.5],['Bouton rose / texte sombre','#ff519e','#151614',4.5],['Attaque rose / texte sombre','#ff519e','#10110f',4.5],['Chaos or / texte sombre','#f1ca82','#10110f',4.5],['Bonus vert / texte sombre','#bce6a7','#151614',4.5],['Texte secondaire / fond','#c6beb3','#151614',4.5]];
 const lum=h=>{const c=h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722};
 for(const [name,a,b,min] of colors){const x=lum(a),y=lum(b);const ratio=(Math.max(x,y)+.05)/(Math.min(x,y)+.05);assert(ratio>=min,`${name}: ${ratio}`);results.push({test:name,ratio:Math.round(ratio*100)/100,status:'PASS'});}
 for(const [width,height] of [[320,568],[390,844]]){
@@ -17,7 +17,7 @@ const bounds=async()=>{assert(await page.evaluate(()=>{const s=document.querySel
 await bounds();
 assert.equal(await page.locator('#screen-home img').count(),0);
 const mark=await page.locator('.wordmark').evaluate(el=>{const a=el.getBoundingClientRect(),b=el.querySelector('span').getBoundingClientRect();return {text:el.textContent,nowrap:getComputedStyle(el).whiteSpace,inline:getComputedStyle(el.querySelector('span')).display,left:a.left,right:a.right};});
-assert.equal(mark.text,'GOLFIGHT');assert.equal(mark.nowrap,'nowrap');assert.equal(mark.inline,'inline');assert(mark.left>=0&&mark.right<=width);
+assert.equal(mark.text,'GOLF FIGHT');assert.equal(mark.nowrap,'nowrap');assert.equal(mark.inline,'inline');assert(mark.left>=0&&mark.right<=width);
 const play=page.getByRole('button',{name:'🔥 JOUER',exact:true});const playBox=await play.boundingBox();assert(playBox.height>=44&&playBox.y+playBox.height<=height);
 const fanBottom=await page.locator('.fan-card').evaluateAll(cards=>Math.max(...cards.map(el=>el.getBoundingClientRect().bottom)));assert(fanBottom<playBox.y);
 const hook=page.locator('#screen-home .hook');if(await hook.isVisible())assert(fanBottom<(await hook.boundingBox()).y);
